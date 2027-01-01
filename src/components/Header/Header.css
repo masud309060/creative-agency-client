@@ -75,11 +75,11 @@
   width: 150px;
   height: 48px;
   font-weight: 600;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .hero-primary-cta:hover {
-  transform: translateY(-2px);
+  background-color: #1e2452;
   box-shadow: 0 10px 22px rgba(17, 20, 48, 0.22);
   color: #fff;
 }
@@ -87,18 +87,24 @@
 .btn-brand-outline {
   width: 160px;
   height: 48px;
-  border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.4);
   border: 1.5px solid #111430;
   color: #111430;
   font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .btn-brand-outline:hover {
-  transform: translateY(-2px);
   background-color: #111430;
   color: #fff;
+  box-shadow: 0 8px 18px rgba(17, 20, 48, 0.16);
+}
+
+.hero-primary-cta:focus-visible,
+.btn-brand-outline:focus-visible {
+  outline: 2px solid #111430;
+  outline-offset: 3px;
 }
 
 .hero-stats {

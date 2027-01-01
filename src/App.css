@@ -4,15 +4,17 @@
 .btn-brand {
   width: 134px;
   height: 45px;
-  border-radius: 5px;
+  border-radius: 6px;
   background-color: #111430;
-  border: 1px solid black;
+  border: 1px solid #111430;
   color: white;
-  transform: .5s;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .btn-brand:hover {
-  background-color: #111;
-  border: 1px solid #111430;
+  background-color: #1e2452;
+  border-color: #1e2452;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(17, 20, 48, 0.2);
 }
 .brand-heading {
   color: #111430;
