@@ -66,6 +66,9 @@ const Login = () => {
       <div className="login-area">
         <div className="login-field">
           <h1>Login With</h1>
+          <p className="text-muted text-center small mb-4">
+            Sign in to place orders, track projects, and leave reviews.
+          </p>
           <button type="button" onClick={handleGoogleSignIn} className="loginG">
             <img src={logoG} alt="" height="35" />
             <span>Continue With Google</span>
@@ -81,6 +84,11 @@ const Login = () => {
               Create an account
             </button>
           </small>
+          <div className="text-center mt-4">
+            <Link to="/" className="small text-secondary">
+              &larr; Back to Home
+            </Link>
+          </div>
         </div>
       </div>
     </main>

@@ -10,9 +10,10 @@
 .login-area {
   width: 100%;
   max-width: 500px;
-  border: 1px solid #ababab;
-  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
   background: #fff;
+  box-shadow: 0 10px 30px rgba(17, 20, 48, 0.08);
 }
 
 .login-field {

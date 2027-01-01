@@ -9,3 +9,9 @@
   height: 56px;
   font-size: 16px;
 }
+
+@media (max-width: 576px) {
+  .contact-submit-btn {
+    width: 100%;
+  }
+}

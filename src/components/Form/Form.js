@@ -62,7 +62,7 @@ const Form = () => {
                 rows="6"
                 placeholder="Your message"
               />
-              <button type="submit" className="btn-brand">
+              <button type="submit" className="btn-brand contact-submit-btn">
                 Send
               </button>
               {submitted && (
@@ -74,7 +74,7 @@ const Form = () => {
           </div>
         </div>
         <p className="text-center mt-5 mb-2">
-          copyright Orange labs {new Date().getFullYear()}
+          Copyright &copy; {new Date().getFullYear()} Creative Agency. All rights reserved.
         </p>
       </div>
     </footer>

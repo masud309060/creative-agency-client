@@ -18,9 +18,8 @@ const Header = () => {
               Let's Grow Your <br />Brand To The <br />Next Level
             </h1>
             <p className="text-dark my-4">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat illo molestiae
-              tempora ad aperiam nihil possimus ipsa sunt obcaecati repellat, Dolore assumenda ex
-              non dolorum quasi tempora.
+              We craft high-converting websites, mobile apps, and digital brand experiences
+              tailored to help ambitious startups and businesses scale with confidence.
             </p>
             <a
               href="#contactUs"
