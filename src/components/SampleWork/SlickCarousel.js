@@ -33,27 +33,34 @@ const SlickCarousel = () => {
     ],
   };
 
-  const slideImg = {
-    borderRadius: '10px',
-    height: '300px',
-    width: '100%',
-    objectFit: 'cover',
-    padding: '12px',
-  };
-
   const slideData = [
-    { src: carousel1, alt: 'Portfolio project 1' },
-    { src: carousel2, alt: 'Portfolio project 2' },
-    { src: carousel3, alt: 'Portfolio project 3' },
-    { src: carousel4, alt: 'Portfolio project 4' },
-    { src: carousel5, alt: 'Portfolio project 5' },
+    { src: carousel1, title: 'Mobile Banking App', tag: 'Mobile UI / UX' },
+    { src: carousel2, title: 'Travel Booking Platform', tag: 'Web Application' },
+    { src: carousel3, title: 'Creative Studio Portal', tag: 'Brand & Web' },
+    { src: carousel4, title: 'E-Commerce Storefront', tag: 'Full-Stack App' },
+    { src: carousel5, title: 'SaaS Analytics Suite', tag: 'Product Design' },
   ];
 
   return (
     <Slider {...settings}>
       {slideData.map((item, index) => (
-        <div key={index}>
-          <img src={item.src} alt={item.alt} style={slideImg} />
+        <div key={index} className="px-2">
+          <div className="portfolio-slide-card">
+            <img
+              src={item.src}
+              alt={item.title}
+              style={{
+                borderRadius: '10px',
+                height: '260px',
+                width: '100%',
+                objectFit: 'cover',
+              }}
+            />
+            <div className="pt-3 px-1">
+              <span className="portfolio-tag">{item.tag}</span>
+              <h3 className="h6 text-white font-weight-bold mt-1 mb-0">{item.title}</h3>
+            </div>
+          </div>
         </div>
       ))}
     </Slider>

@@ -1,11 +1,41 @@
 .navbar-nav .nav-link {
-  color: #474747;
+  color: #1f2937;
+  font-size: 0.95rem;
+  font-weight: 500;
   transition: color 0.2s ease, border-color 0.2s ease;
-  border-bottom: 3px solid transparent;
+  border-bottom: 2.5px solid transparent;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
   color: #111430;
-  border-bottom-color: #7AB259;
+  font-weight: 600;
+  border-bottom-color: #111430;
+}
+
+.nav-login-btn {
+  width: 118px;
+  height: 42px;
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse-panel {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 10px;
+    box-shadow: 0 12px 28px rgba(17, 20, 48, 0.12);
+  }
+
+  .navbar-nav .nav-link {
+    padding: 8px 0;
+    border-bottom: none;
+  }
+
+  .nav-login-btn {
+    width: 100%;
+  }
 }

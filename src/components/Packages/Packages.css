@@ -1,0 +1,61 @@
+.package-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(17, 20, 48, 0.08);
+}
+
+.package-card.featured {
+  border: 2px solid #FBD062;
+  box-shadow: 0 14px 32px rgba(17, 20, 48, 0.1);
+}
+
+.package-badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  background-color: #111430;
+  color: #FBD062;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.package-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111430;
+}
+
+.btn-package-default {
+  background-color: #f3f4f6;
+  color: #111430;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.btn-package-default:hover {
+  background-color: #111430;
+  color: #fff;
+}
+
+.btn-package-featured {
+  background-color: #111430;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.btn-package-featured:hover {
+  background-color: #1f2454;
+  color: #FBD062;
+}
+

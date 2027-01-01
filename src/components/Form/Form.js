@@ -15,13 +15,28 @@ const Form = () => {
       <div className="container">
         <div className="row">
           <div className="col-md-6 mb-5">
-            <h2 className="text-dark">
+            <h2 className="text-dark font-weight-bold">
               Let us handle your <br />project, professionally.
             </h2>
-            <p className="text-dark mt-3 small">
-              With well written codes, we build amazing apps for <br /> all platforms, mobile and
-              web apps in general.
+            <p className="text-dark mt-3" style={{ maxWidth: '420px' }}>
+              With well-written code and thoughtful design, we build amazing digital products for
+              all platforms, mobile and web apps in general.
             </p>
+            <div className="mt-4 small text-dark">
+              <p className="mb-1">
+                <strong>Email:</strong> hello@creativeagency.dev
+              </p>
+              <p className="mb-3">
+                <strong>Hours:</strong> Sun – Thu, 9:00 AM – 6:00 PM
+              </p>
+              <div className="d-flex flex-wrap" style={{ gap: '16px' }}>
+                <a href="#home" className="text-dark font-weight-bold">Home</a>
+                <a href="#services" className="text-dark font-weight-bold">Services</a>
+                <a href="#ourPortfolio" className="text-dark font-weight-bold">Portfolio</a>
+                <a href="#packages" className="text-dark font-weight-bold">Packages</a>
+                <a href="#faq" className="text-dark font-weight-bold">FAQ</a>
+              </div>
+            </div>
           </div>
 
           <div className="col-md-6">

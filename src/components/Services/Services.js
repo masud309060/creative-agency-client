@@ -53,7 +53,7 @@ const Services = () => {
   };
 
   return (
-    <section className="py-4">
+    <section id="services" className="py-5">
       <div className="container">
         <h2 className="services-heading">
           Provide awesome <span>Services</span>

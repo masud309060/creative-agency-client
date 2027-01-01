@@ -7,16 +7,18 @@ import { Container, Nav, Navbar } from 'react-bootstrap';
 const NavBar = ({ loginUser }) => {
   return (
     <Container>
-      <Navbar expand="lg" aria-label="Primary">
+      <Navbar expand="lg" className="py-3 px-0" aria-label="Primary">
         <Navbar.Brand as={Link} to="/">
-          <img src={logo} alt="Creative Agency" height="50" />
+          <img src={logo} alt="Creative Agency" height="48" />
         </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
+        <Navbar.Toggle aria-controls="basic-navbar-nav" className="border-0" />
+        <Navbar.Collapse id="basic-navbar-nav" className="navbar-collapse-panel">
           <Nav className="ml-auto font-weight-bold align-items-lg-center">
             <Nav.Link className="mr-lg-3 active" href="#home">Home</Nav.Link>
-            <Nav.Link className="mr-lg-3" href="#ourPortfolio">Our portfolio</Nav.Link>
-            <Nav.Link className="mr-lg-3" href="#ourTeam">Our team</Nav.Link>
+            <Nav.Link className="mr-lg-3" href="#services">Services</Nav.Link>
+            <Nav.Link className="mr-lg-3" href="#ourPortfolio">Portfolio</Nav.Link>
+            <Nav.Link className="mr-lg-3" href="#packages">Packages</Nav.Link>
+            <Nav.Link className="mr-lg-3" href="#ourTeam">Reviews</Nav.Link>
             <Nav.Link className="mr-lg-3" href="#contactUs">Contact Us</Nav.Link>
             {loginUser.name ? (
               <Link to="/order" className="nav-link font-weight-bold text-dark">
@@ -25,7 +27,7 @@ const NavBar = ({ loginUser }) => {
             ) : (
               <Link
                 to="/login"
-                className="btn-brand d-inline-flex align-items-center justify-content-center"
+                className="btn-brand nav-login-btn d-inline-flex align-items-center justify-content-center mt-2 mt-lg-0"
                 style={{ textDecoration: 'none' }}
               >
                 Login
