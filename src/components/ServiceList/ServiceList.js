@@ -1,83 +1,123 @@
-import React, { useEffect } from 'react';
-import './ServiceList.css'
-import { useContext } from 'react';
-import { useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import './ServiceList.css';
 import { userContext } from '../../App';
+import API_BASE_URL from '../../config/api';
 
-const ServiceList = (props) => {
-    const {user} = useContext(userContext)
-    const [userLogin] = user;
-    const [serviceList, setServiceList] = useState([])
-    let isAdmin = props.isAdmin;
-    
+const ServiceList = ({ isAdmin }) => {
+  const { user } = useContext(userContext);
+  const [userLogin] = user;
+  const [serviceList, setServiceList] = useState([]);
 
-    useEffect(()=>{
-        fetch(`https://evening-stream-29230.herokuapp.com/serviceList/`+userLogin.email)
-        .then(res => res.json())
-        .then(data => {
-            setServiceList(data)
-        })
-    },[userLogin.email])
-    
+  useEffect(() => {
+    if (!userLogin.email) return;
+    fetch(`${API_BASE_URL}/serviceList/${encodeURIComponent(userLogin.email)}`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setServiceList(data);
+        }
+      })
+      .catch(() => {});
+  }, [userLogin.email]);
+
+  const handleStatusChange = (id, status) => {
+    fetch(`${API_BASE_URL}/updateOrderStatus/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    })
+      .then((res) => res.json())
+      .then((updated) => {
+        if (updated) {
+          setServiceList((prev) =>
+            prev.map((item) => (item._id === id ? { ...item, status } : item))
+          );
+        }
+      })
+      .catch(() => {});
+  };
+
+  if (isAdmin) {
     return (
-        <div>
-
-            { // only Admin access this side 
-            isAdmin ? 
-            <div style={{backgroundColor:"white", borderRadius:"20px",padding:"20px"}}>
-                <table className="table" style={{border:"none"}}>
-                <thead style={{backgroundColor:"#F5F6FA"}}>
-                    <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Email ID</th>
-                    <th scope="col">Service</th>
-                    <th scope="col">Project Details</th>
-                    <th scope="col">Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                
-                {
-                serviceList.map(data => 
-                    <tr key={data._id}>
-                        <td style={{width:"15%"}}>{data.name}</td>
-                        <td style={{width:"20%"}}>{data.email}</td>
-                        <td style={{width:"20%"}}>{data.serviceName}</td>
-                        <td style={{width:"20%"}}>{data.message}</td>
-                        <td>
-                        <select className="select-menu">
-                            <option style={{color:"#FF4545"}} value="pending">Pending</option>
-                            <option style={{color:"#FFBD3E"}} value="">Done</option>
-                            <option style={{color:"#009444"}} value="ongoing">On going</option>
-                        </select>
-                        </td>
-                    </tr>
-                    )
-                }
-                </tbody>
-            </table>
-            </div> :
-
-      //### User Access this page ### 
-      <div className="d-flex flex-wrap justify-content-start">
-      {
-        serviceList.map(data => 
-            <div className="card mb-5 mr-5 service-list-card" key={data._id} style={{width: "415px", borderRadius:"20px"}}>
-              <div className="card-body m-3">
-                <div className="d-flex justify-content-between align-items-center">
-                <img src={`data:image/png;base64,${data.serviceImg}`} height="74"/>
-                    <button className="status-bar">{data.status}</button>
-                </div>
-                <h5 className="card-title my-3">{data.serviceName}</h5>
-                <p className="card-text">{data.serviceDescripton}</p>
-              </div>
-            </div>)
-      }
-     </div>
-            }
-            
+      <div className="bg-white p-4" style={{ borderRadius: '20px' }}>
+        <div className="table-responsive">
+          <table className="table mb-0">
+            <thead style={{ backgroundColor: '#F5F6FA' }}>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email ID</th>
+                <th scope="col">Service</th>
+                <th scope="col">Project Details</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {serviceList.map((data) => (
+                <tr key={data._id}>
+                  <td>{data.name}</td>
+                  <td>{data.email}</td>
+                  <td>{data.serviceName}</td>
+                  <td>{data.message}</td>
+                  <td>
+                    <select
+                      aria-label={`Order status for ${data.name}`}
+                      className="select-menu"
+                      value={data.status || 'pending'}
+                      onChange={(e) => handleStatusChange(data._id, e.target.value)}
+                    >
+                      <option style={{ color: '#FF4545' }} value="pending">
+                        Pending
+                      </option>
+                      <option style={{ color: '#009444' }} value="done">
+                        Done
+                      </option>
+                      <option style={{ color: '#FFBD3E' }} value="ongoing">
+                        On going
+                      </option>
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+      </div>
     );
+  }
+
+  return (
+    <div className="d-flex flex-wrap justify-content-start">
+      {serviceList.length === 0 ? (
+        <p className="text-muted">You have no orders yet.</p>
+      ) : (
+        serviceList.map((data) => {
+          const imgSrc = data.serviceImg
+            ? data.serviceImg.startsWith('http') || data.serviceImg.startsWith('data:')
+              ? data.serviceImg
+              : `data:image/png;base64,${data.serviceImg}`
+            : null;
+          return (
+            <div
+              className="card mb-4 mr-md-4 service-list-card"
+              key={data._id}
+              style={{ width: '415px', maxWidth: '100%', borderRadius: '20px' }}
+            >
+              <div className="card-body m-3 border-0">
+                <div className="d-flex justify-content-between align-items-center">
+                  {imgSrc && <img src={imgSrc} alt={data.serviceName} height="74" />}
+                  <span className="status-bar text-capitalize">{data.status || 'pending'}</span>
+                </div>
+                <h2 className="card-title h5 my-3">{data.serviceName}</h2>
+                <p className="card-text">
+                  {data.serviceDescription || data.serviceDescripton}
+                </p>
+              </div>
+            </div>
+          );
+        })
+      )}
+    </div>
+  );
 };
 
 export default ServiceList;

@@ -1,33 +1,58 @@
-import React from 'react';
-import { useForm } from "react-hook-form";
-
+import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import API_BASE_URL from '../../config/api';
 
 const MakeAdmin = () => {
-    const { register, handleSubmit } = useForm();
+  const { register, handleSubmit, reset } = useForm();
+  const [statusMsg, setStatusMsg] = useState('');
 
-    const onSubmit = data => {
-        fetch('https://evening-stream-29230.herokuapp.com/addAdmin', {
-            method: "POST",
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(data)
-        })
-        .then(res => res.json())
-        .then(info => {
-            if(info){
-                alert("New Admin Added Successfully")
-            }
-        })
-    }
+  const onSubmit = (data) => {
+    fetch(`${API_BASE_URL}/addAdmin`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json())
+      .then((info) => {
+        if (info) {
+          setStatusMsg('New admin added successfully.');
+          reset();
+        }
+      })
+      .catch(() => {
+        setStatusMsg('Failed to add admin.');
+      });
+  };
 
-    return (
-        <div style={{backgroundColor:"white", height:"300px", borderRadius:"10px", padding:"50px"}}>
-            <form onSubmit={handleSubmit(onSubmit)} className="form-inline">
-                <input className="form-control mr-sm-2 w-50" style={{height:"45px"}}
-                name='email' type="email" placeholder="jon@gmail.com" ref={register}/>
-                <button className="btn btn-success my-2 my-sm-0 px-5 py-2" type="submit">Submit</button>
-            </form>
+  return (
+    <div style={{ backgroundColor: 'white', minHeight: '240px', borderRadius: '15px', padding: '32px' }}>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <label htmlFor="admin-email" className="font-weight-bold d-block">
+          Email
+        </label>
+        <div className="d-flex flex-wrap align-items-center" style={{ gap: '12px' }}>
+          <input
+            id="admin-email"
+            className="form-control"
+            style={{ height: '45px', maxWidth: '420px', flex: '1 1 240px' }}
+            name="email"
+            type="email"
+            required
+            placeholder="jon@gmail.com"
+            ref={register}
+          />
+          <button className="btn btn-success px-4 py-2" type="submit">
+            Submit
+          </button>
         </div>
-    );
+        {statusMsg && (
+          <p className="mt-3 mb-0 font-weight-bold text-success" role="status">
+            {statusMsg}
+          </p>
+        )}
+      </form>
+    </div>
+  );
 };
 
 export default MakeAdmin;

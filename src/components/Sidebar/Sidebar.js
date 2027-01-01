@@ -1,46 +1,53 @@
-import { faClipboardList, faCommentAlt, faPlus, faShoppingCart, faUserPlus } from '@fortawesome/free-solid-svg-icons';
+import {
+  faClipboardList,
+  faCommentAlt,
+  faPlus,
+  faShoppingCart,
+  faUserPlus,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
-import './Sidebar.css'
+import './Sidebar.css';
 
-const Sidebar = ({page, setPage, isAdmin}) => {
+const Sidebar = ({ page, setPage, isAdmin }) => {
+  const adminLinks = [
+    { id: 'service list', label: 'Service List', icon: faClipboardList },
+    { id: 'add service', label: 'Add Service', icon: faPlus },
+    { id: 'make admin', label: 'Make Admin', icon: faUserPlus },
+  ];
 
-    return (
-        <div>
-            <div className="sidebar-area">
-            <ul className="nav flex-column">
-                {
-                    isAdmin ? 
-                    <div>
-                        <li className="nav-item" onClick={()=>setPage("service list")}>
-                            <FontAwesomeIcon icon={faClipboardList}></FontAwesomeIcon> <span> Service List</span>
-                        </li>
-                        <li className="nav-item" onClick={()=>setPage("add service")}>
-                            <FontAwesomeIcon icon={faPlus}></FontAwesomeIcon> <span> Add Service</span>
-                        </li>
-                        <li className="nav-item" onClick={()=>setPage("make admin")}>
-                            <FontAwesomeIcon icon={faUserPlus}></FontAwesomeIcon> <span> Make Admin</span>
-                        </li>
-                    </div> :
+  const userLinks = [
+    { id: 'order', label: 'Order', icon: faShoppingCart },
+    { id: 'service list', label: 'Service List', icon: faClipboardList },
+    { id: 'review', label: 'Review', icon: faCommentAlt },
+  ];
 
-                    <div>
-                        <li className="nav-item mt-5" onClick={()=>setPage("order")}>
-                            <FontAwesomeIcon icon={faShoppingCart}></FontAwesomeIcon> <span> Order</span>
-                        </li>
-                        <li className="nav-item" onClick={()=>setPage("service list")}>
-                            <FontAwesomeIcon icon={faClipboardList}></FontAwesomeIcon> <span> Service List</span>
-                        </li>
-                        <li className="nav-item" onClick={()=>setPage("review")}>
-                            <FontAwesomeIcon icon={faCommentAlt}></FontAwesomeIcon> <span> Review</span>
-                        </li>
-                    </div>
-                }
-                
-                
-            </ul>
-            </div>
-        </div>
-    );
+  const links = isAdmin ? adminLinks : userLinks;
+
+  return (
+    <aside className="sidebar-area">
+      <nav aria-label="Dashboard">
+        <ul className="nav flex-md-column flex-row flex-wrap">
+          {links.map((item) => {
+            const isActive = page === item.id;
+            return (
+              <li className="nav-item" key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => setPage(item.id)}
+                  className={`sidebar-btn ${isActive ? 'active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  <FontAwesomeIcon icon={item.icon} />
+                  <span>{item.label}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </aside>
+  );
 };
 
 export default Sidebar;

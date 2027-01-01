@@ -1,31 +1,40 @@
 .order-form-area {
-    height: 100%;
-    width: 100%;
+  width: 100%;
+  max-width: 570px;
 }
 
-form [type="email"], form [type="file"] {
-    height: 70px;
-    font-size: 18px;
+.dashboard-form input[type='text'],
+.dashboard-form input[type='email'] {
+  height: 54px;
+  font-size: 16px;
 }
 
-input[type="file"] {
-    display: none;
+.file-upload input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
+
 .file-upload {
-    display: inline-block;
-    padding-top: 20px;
-    cursor: pointer;
-    background-color: #DEFFED;
-    width: 23%;
-    height: 66px;
-    border-radius: 6px;
-    color: #009444;
-    border: 2px solid #009444;
-    transition: .5s;
-    margin-left: 20px;
-    text-align: center;
-    font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background-color: #DEFFED;
+  min-width: 220px;
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 6px;
+  color: #009444;
+  border: 1px solid #009444;
+  transition: background-color 0.25s ease;
+  font-size: 15px;
+  font-weight: 500;
 }
+
 .file-upload:hover {
-    background-color: #c9fce0;
+  background-color: #c9fce0;
 }

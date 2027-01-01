@@ -1,57 +1,110 @@
-import React, { useEffect, useState } from 'react';
-import { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { userContext } from '../../App';
-import './Services.css'
+import API_BASE_URL from '../../config/api';
+import './Services.css';
 
 const Services = () => {
+  const { service } = useContext(userContext);
+  const [, setSelectedService] = service;
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-    const {service} = useContext(userContext)
-    const [selectedService, setSelectedService] = service;
-    const [services, setServices] = useState([])
-
-    useEffect(() => {
-        const fetchData = async () => {
-            const res = await fetch("https://evening-stream-29230.herokuapp.com/services");
-            const data = await res.json();
-            setServices(data)
+  useEffect(() => {
+    let isMounted = true;
+    const fetchData = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/services`);
+        if (!res.ok) {
+          throw new Error('Failed to load services');
         }
-        fetchData();
-    },[services])
- 
-    const handleOrderService = (id) => {
-        fetch(`https://evening-stream-29230.herokuapp.com/getService/`+id)
-        .then(res => res.json())
-        .then(data => setSelectedService(data))
-    }
+        const data = await res.json();
+        if (isMounted) {
+          setServices(Array.isArray(data) ? data : []);
+          setError('');
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError('Services could not be loaded right now.');
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+    fetchData();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
-    return (
-        <div>
-            <div className="container">
-                <h3 className="services-heading">Provide awesome <span>Services</span></h3>
-                <div className="d-flex flex-wrap justify-content-around">
-                {
-                    (services.length > 0) ? <>{
-                        services.map(data => 
-                            <Link to='/order' onClick={()=>handleOrderService(`${data._id}`)}  key={data._id} style={{ color: 'inherit', textDecoration: 'inherit'}}>
-                            <div className="card mb-5 text-center" style={{width: "20rem", border:"none"}}>
-                                <div className="card-body">
-                                    {
-                                        data.image? <img className="img-effect" src={`data:image/png;base64,${data.image.img}`} height="74"/> :
-                                        <img className="img-effect" src={data.img} alt="" height="74"/>
-                                    }
-                                    <h5 className="card-title my-3">{data.name}</h5>
-                                    <p className="card-text">{data.description}</p>
-                                </div>
-                            </div>
-                            </Link>
-                            )
-                        } </> : <img src="https://i.stack.imgur.com/hzk6C.gif" alt="loading"/>
-                }
+  const handleOrderService = (serviceItem) => {
+    setSelectedService(serviceItem);
+    fetch(`${API_BASE_URL}/getService/${serviceItem._id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) {
+          setSelectedService(data);
+        }
+      })
+      .catch(() => {});
+  };
+
+  return (
+    <section className="py-4">
+      <div className="container">
+        <h2 className="services-heading">
+          Provide awesome <span>Services</span>
+        </h2>
+        <div className="d-flex flex-wrap justify-content-around">
+          {loading ? (
+            <p className="text-muted py-4" role="status">
+              Loading services...
+            </p>
+          ) : error ? (
+            <p className="text-muted py-4" role="status">
+              {error}
+            </p>
+          ) : services.length === 0 ? (
+            <p className="text-muted py-4">No services available yet.</p>
+          ) : (
+            services.map((data) => (
+              <Link
+                to="/order"
+                onClick={() => handleOrderService(data)}
+                key={data._id}
+                className="service-card-link"
+              >
+                <div className="card mb-5 text-center service-card">
+                  <div className="card-body">
+                    {data.image ? (
+                      <img
+                        className="img-effect"
+                        src={`data:image/png;base64,${data.image.img}`}
+                        alt={data.name}
+                        height="74"
+                      />
+                    ) : (
+                      <img
+                        className="img-effect"
+                        src={data.img}
+                        alt={data.name}
+                        height="74"
+                      />
+                    )}
+                    <h3 className="card-title h5 my-3">{data.name}</h3>
+                    <p className="card-text">{data.description}</p>
+                  </div>
                 </div>
-            </div>
+              </Link>
+            ))
+          )}
         </div>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default Services;

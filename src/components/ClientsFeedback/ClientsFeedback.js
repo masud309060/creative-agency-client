@@ -1,39 +1,53 @@
-import React, { useEffect } from 'react';
-import { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import API_BASE_URL from '../../config/api';
 
 const ClientsFeedback = () => {
-   
-    const [reviews, setReviews] = useState([])
-    useEffect(()=>{
-        fetch('https://evening-stream-29230.herokuapp.com/reviews')
-        .then(res => res.json())
-        .then(data => setReviews(data))
-    },[reviews.length])
-    
-    return (
-        <div  className="container my-5">
-            <h3 className="text-center" style={{color:"#171B4E"}}>Clients 
-            <span style={{color:"#7AB259"}}> Feedback</span></h3>
-            <div className="d-flex flex-wrap justify-content-around my-5">
-                {
-                    reviews.map((data, index) =>
-                        <div className="card mb-5" key={index} style={{width: "18rem"}}>
-                            <div className="card-body">
-                                <div className="d-flex align-items-center">
-                                    <img src={data.img} alt="" style={{borderRadius:"50%"}} height="50"/>
-                                    <div className="ml-3" >
-                                        <h5 className="card-title mt-2" style={{lineHeight:"50%"}}>{data.name}</h5>
-                                        <h6>{data.title}</h6>
-                                    </div>
-                                </div>
-                                <p className="card-text mt-3">{data.description}</p>
-                            </div>
-                        </div>
-                    )
-                }
+  const [reviews, setReviews] = useState([]);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch(`${API_BASE_URL}/reviews`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (isMounted && Array.isArray(data)) {
+          setReviews(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  return (
+    <section id="ourTeam" className="container my-5">
+      <h2 className="text-center h3" style={{ color: '#171B4E' }}>
+        Clients <span style={{ color: '#7AB259' }}>Feedback</span>
+      </h2>
+      <div className="d-flex flex-wrap justify-content-around my-5">
+        {reviews.map((data, index) => (
+          <div className="card mb-4" key={data._id || index} style={{ width: '18rem', maxWidth: '100%' }}>
+            <div className="card-body">
+              <div className="d-flex align-items-center">
+                <img
+                  src={data.img}
+                  alt={data.name}
+                  width="50"
+                  height="50"
+                  style={{ borderRadius: '50%', objectFit: 'cover' }}
+                />
+                <div className="ml-3">
+                  <h3 className="card-title h5 mt-2 mb-1">{data.name}</h3>
+                  <p className="mb-0 font-weight-bold small">{data.title}</p>
+                </div>
+              </div>
+              <p className="card-text mt-3">{data.description}</p>
             </div>
-        </div>
-    );
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 };
 
 export default ClientsFeedback;
